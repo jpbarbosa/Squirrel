@@ -9,7 +9,7 @@
 import SwiftUI
 
 struct PointerView: View {
-    @ObservedObject var viewModel: ViewModel
+    var viewModel: ViewModel
     @State var visible = false
 
     var body: some View {

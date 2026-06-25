@@ -59,7 +59,7 @@ struct StepView: View {
 // MARK: - Views for setting preferences
 
 struct DoubleFieldRow: View {
-    @ObservedObject var viewModel: ViewModel
+    var viewModel: ViewModel
     var title: String
     @Binding var value: Double
 
@@ -69,18 +69,14 @@ struct DoubleFieldRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 8)
 
-            if #available(macOS 12.0, *) {
-                DoubleField(redrawPreferences: viewModel.redrawPreferences, value: $value)
-            } else {
-                DoubleFieldOld(redrawPreferences: viewModel.redrawPreferences, value: $value)
-            }
+            DoubleField(redrawPreferences: viewModel.redrawPreferences, value: $value)
         }
         .menuBackground()
     }
 }
 
 struct IntFieldRow: View {
-    @ObservedObject var viewModel: ViewModel
+    var viewModel: ViewModel
     var title: String
     @Binding var value: Int
 
@@ -90,18 +86,14 @@ struct IntFieldRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 8)
 
-            if #available(macOS 12.0, *) {
-                IntField(redrawPreferences: viewModel.redrawPreferences, value: $value)
-            } else {
-                IntFieldOld(redrawPreferences: viewModel.redrawPreferences, value: $value)
-            }
+            IntField(redrawPreferences: viewModel.redrawPreferences, value: $value)
         }
         .menuBackground()
     }
 }
 
 struct PathFieldRow: View {
-    @ObservedObject var viewModel: ViewModel
+    var viewModel: ViewModel
     var title: String
     @Binding var value: String
 
@@ -111,13 +103,8 @@ struct PathFieldRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 8)
 
-            if #available(macOS 12.0, *) {
-                PathField(redrawPreferences: viewModel.redrawPreferences, value: $value)
-                    .offset(y: -8)
-            } else {
-                PathFieldOld(redrawPreferences: viewModel.redrawPreferences, value: $value)
-                    .offset(y: -8)
-            }
+            PathField(redrawPreferences: viewModel.redrawPreferences, value: $value)
+                .offset(y: -8)
         }
         .menuBackground()
     }
@@ -167,7 +154,6 @@ struct SocialButton: View {
 
 // MARK: - Text field views
 
-@available(macOS 12.0, *)
 struct DoubleField: View {
     var redrawPreferences: PassthroughSubject<Void, Never>
     @Binding var value: Double
@@ -200,7 +186,6 @@ struct DoubleField: View {
     }
 }
 
-@available(macOS 12.0, *)
 struct IntField: View {
     var redrawPreferences: PassthroughSubject<Void, Never>
     @Binding var value: Int
@@ -233,7 +218,6 @@ struct IntField: View {
     }
 }
 
-@available(macOS 12.0, *)
 struct PathField: View {
     var redrawPreferences: PassthroughSubject<Void, Never>
     @Binding var value: String
@@ -261,78 +245,5 @@ struct PathField: View {
                 text = "\(value)"
                 focused = false
             }
-    }
-}
-
-struct DoubleFieldOld: View {
-    var redrawPreferences: PassthroughSubject<Void, Never>
-    @Binding var value: Double
-    @State var text = ""
-
-    var body: some View {
-        TextField("Number", text: $text) {
-            let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            if let double = Double(text) {
-                value = double
-            } else {
-                self.text = "\(value)"
-            }
-        }
-        .multilineTextAlignment(.trailing)
-        .fixedSize(horizontal: true, vertical: false)
-        .onAppear {
-            text = "\(value)"
-        }
-        .onReceive(redrawPreferences) { _ in
-            text = "\(value)"
-        }
-    }
-}
-
-struct IntFieldOld: View {
-    var redrawPreferences: PassthroughSubject<Void, Never>
-    @Binding var value: Int
-    @State var text = ""
-
-    var body: some View {
-        TextField("Integer", text: $text) {
-            let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            if let int = Int(text) {
-                value = int
-            } else {
-                self.text = "\(value)"
-            }
-        }
-        .multilineTextAlignment(.trailing)
-        .fixedSize(horizontal: true, vertical: false)
-        .onAppear {
-            text = "\(value)"
-        }
-        .onReceive(redrawPreferences) { _ in
-            text = "\(value)"
-        }
-    }
-}
-
-struct PathFieldOld: View {
-    var redrawPreferences: PassthroughSubject<Void, Never>
-    @Binding var value: String
-    @State var text: String = ""
-
-    var body: some View {
-        TextField("Integer", text: $text) {
-            if FileManager.default.fileExists(atPath: text) {
-                value = text
-            } else {
-                self.text = "\(value)"
-            }
-        }
-        .multilineTextAlignment(.leading)
-        .onAppear {
-            text = "\(value)"
-        }
-        .onReceive(redrawPreferences) { _ in
-            text = "\(value)"
-        }
     }
 }

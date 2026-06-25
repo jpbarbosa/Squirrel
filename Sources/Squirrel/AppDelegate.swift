@@ -9,7 +9,8 @@
 import Cocoa
 import SwiftUI
 
-class AppDelegate: NSObject, NSApplicationDelegate {
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Instantiate the main view model.
     let viewModel = ViewModel()
 
@@ -29,7 +30,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             print("Error opening simulator!")
         }
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + viewModel.simulatorCheckFrequency) { [weak self] in
+        Task { [weak self] in
+            guard let frequency = self?.viewModel.simulatorCheckFrequency else { return }
+            try? await Task.sleep(for: .seconds(frequency))
             self?.checkIfSimulatorIsOpen()
         }
     }

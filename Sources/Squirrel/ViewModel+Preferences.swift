@@ -10,26 +10,26 @@ import SwiftUI
 
 /// Stores the default preferences..
 enum Preferences {
-    static var enabled = true
-    static var naturalScrolling = true
-    static var pointerColor = 0x007EEF
-    static var pointerLength = CGFloat(20)
-    static var pointerOpacity = CGFloat(0.95)
-    static var pointerScaleRatio = CGFloat(1.4)
+    static let enabled = true
+    static let naturalScrolling = true
+    static let pointerColor = 0x007EEF
+    static let pointerLength = CGFloat(20)
+    static let pointerOpacity = CGFloat(0.95)
+    static let pointerScaleRatio = CGFloat(1.4)
 
-    static var launchSimulatorOnStartup: Bool = false
-    static var quitIfSimulatorClosed: Bool = false
-    static var numberOfScrollSteps = 10
-    static var scrollInactivityTimeout = CGFloat(1)
-    static var scrollInterval = CGFloat(0.015)
-    static var deviceBezelInsetTop = CGFloat(180)
-    static var deviceBezelInsetLeft = CGFloat(20)
-    static var deviceBezelInsetRight = CGFloat(20)
-    static var deviceBezelInsetBottom = CGFloat(100)
-    static var simulatorPath: String = "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.app/"
-    static var simulatorCheckFrequency: TimeInterval = 10
-    static var menuMaximumHeight = CGFloat(650)
-    static var menuWidth = CGFloat(200)
+    static let launchSimulatorOnStartup: Bool = false
+    static let quitIfSimulatorClosed: Bool = false
+    static let numberOfScrollSteps = 10
+    static let scrollInactivityTimeout = CGFloat(1)
+    static let scrollInterval = CGFloat(0.015)
+    static let deviceBezelInsetTop = CGFloat(180)
+    static let deviceBezelInsetLeft = CGFloat(20)
+    static let deviceBezelInsetRight = CGFloat(20)
+    static let deviceBezelInsetBottom = CGFloat(100)
+    static let simulatorPath: String = "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.app/"
+    static let simulatorCheckFrequency: TimeInterval = 10
+    static let menuMaximumHeight = CGFloat(650)
+    static let menuWidth = CGFloat(200)
 }
 
 extension ViewModel {

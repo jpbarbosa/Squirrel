@@ -11,7 +11,7 @@ import SwiftUI
 
 /// The popover menu that's shown when you press the menu bar button.
 struct ContentView: View {
-    @ObservedObject var viewModel: ViewModel
+    @Bindable var viewModel: ViewModel
 
     /// Keep a local storage of the pointer color for more stable color picking.
     @State var pointerColor = NSColor(hex: 0x007EEF).color
@@ -52,7 +52,7 @@ struct ContentView: View {
         .onAppear {
             pointerColor = NSColor(hex: viewModel.pointerColor).color
         }
-        .onChange(of: pointerColor) { newValue in
+        .onChange(of: pointerColor) { _, newValue in
             viewModel.pointerColor = NSColor(newValue).hex
         }
         .onReceive(viewModel.redrawPreferences) { _ in
@@ -268,7 +268,8 @@ struct ContentView: View {
         .padding(.top, 16)
         .padding(.bottom, 20)
         .onAppear {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            Task {
+                try? await Task.sleep(for: .seconds(0.1))
                 withAnimation(.linear(duration: 6).repeatForever(autoreverses: false)) {
                     animatingSpin = true
                 }

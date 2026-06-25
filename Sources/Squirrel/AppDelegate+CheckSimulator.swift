@@ -25,8 +25,10 @@ extension AppDelegate {
             viewModel.quitApplication()
         }
 
-        /// Check every ten seconds.
-        DispatchQueue.main.asyncAfter(deadline: .now() + viewModel.simulatorCheckFrequency) { [weak self] in
+        /// Check again after the configured interval.
+        Task { [weak self] in
+            guard let frequency = self?.viewModel.simulatorCheckFrequency else { return }
+            try? await Task.sleep(for: .seconds(frequency))
             self?.checkIfSimulatorIsOpen()
         }
     }

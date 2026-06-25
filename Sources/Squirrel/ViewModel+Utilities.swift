@@ -45,7 +45,7 @@ extension ViewModel {
     func getWindowInformation() -> [[String: Any]] {
         let options = CGWindowListOption(arrayLiteral: .excludeDesktopElements, .optionOnScreenOnly)
         let windowsListInfo = CGWindowListCopyWindowInfo(options, CGWindowID(0))
-        let infoList = windowsListInfo as! [[String: Any]]
+        let infoList = (windowsListInfo as? [[String: Any]]) ?? []
 
         /// Topmost window is first in this array.
         let visibleWindowInformation = infoList.filter { $0["kCGWindowLayer"] as! Int == 0 }

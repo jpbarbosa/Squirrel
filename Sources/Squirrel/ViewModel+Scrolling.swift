@@ -35,7 +35,8 @@ extension ViewModel {
                 let mouseUp = CGEvent(mouseEventSource: nil, mouseType: .leftMouseUp, mouseCursorPosition: event.location, mouseButton: .left)
                 mouseUp?.post(tap: .cghidEventTap)
 
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                Task {
+                    try? await Task.sleep(for: .seconds(0.05))
                     let mouseMoved = CGEvent(mouseEventSource: nil, mouseType: .mouseMoved, mouseCursorPosition: scrollInteraction.initialPoint, mouseButton: .left)
                     mouseMoved?.post(tap: .cghidEventTap)
                 }
@@ -70,7 +71,7 @@ extension ViewModel {
         }
 
         /// Keep scrolling active.
-        scrollEventActivityCounter.send()
+        bumpInactivity()
 
         /// Determine if the cursor is within the bounds of the simulator.
         let shouldContinue: Bool = {
@@ -114,8 +115,9 @@ extension ViewModel {
                 /// Quickly scroll to the target value.
                 timer?.invalidate()
                 timer = Timer.scheduledTimer(withTimeInterval: 0.001, repeats: true) { [weak self] _ in
-                    guard let self = self else { return }
-                    self.fireTimer()
+                    MainActor.assumeIsolated {
+                        self?.fireTimer()
+                    }
                 }
             }
 
@@ -159,8 +161,9 @@ extension ViewModel {
             mouseDown?.post(tap: .cghidEventTap)
 
             timer = Timer.scheduledTimer(withTimeInterval: scrollInterval, repeats: true) { [weak self] _ in
-                guard let self = self else { return }
-                self.fireTimer()
+                MainActor.assumeIsolated {
+                    self?.fireTimer()
+                }
             }
         }
     }

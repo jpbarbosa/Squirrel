@@ -114,27 +114,12 @@ extension View {
 }
 
 extension View {
-    /**
-     Read a view's size. The closure is called whenever the size itself changes, or the transaction changes (in the event of a screen rotation.)
-     From https://stackoverflow.com/a/66822461/14351818
-     */
+    /// Read a view's size, calling `size` whenever it changes.
     func readSize(size: @escaping (CGSize) -> Void) -> some View {
-        return background(
-            GeometryReader { geometry in
-                Color.clear
-                    .preference(key: ContentSizeReaderPreferenceKey.self, value: geometry.size)
-                    .onPreferenceChange(ContentSizeReaderPreferenceKey.self) { newValue in
-                        DispatchQueue.main.async {
-                            size(newValue)
-                        }
-                    }
-            }
-            .hidden()
-        )
+        onGeometryChange(for: CGSize.self) { proxy in
+            proxy.size
+        } action: { newValue in
+            size(newValue)
+        }
     }
-}
-
-struct ContentSizeReaderPreferenceKey: PreferenceKey {
-    static var defaultValue: CGSize { return CGSize() }
-    static func reduce(value: inout CGSize, nextValue: () -> CGSize) { value = nextValue() }
 }
